@@ -1,0 +1,37 @@
+{
+  "nama": "Damar Nugroho",
+  "domisili": "Bantul, Yogyakarta",
+  "peran": ["UI/UX Designer", "Full-Stack Developer", "Data & System Analyst"],
+  "minat": ["UI/UX Designer", "Full-Stack Developer", "Business Analyst", "Data Analyst", "Data Science"],
+  "ringkas": "Mahasiswa S1 Sistem Informasi UPN \"Veteran\" Yogyakarta (IPK 3,76) dengan minat pada UI/UX Designer, Full-Stack Developer, Business Analyst, Data Analyst, dan Data Science. Berpengalaman dalam analisis, perancangan, dan pengembangan sistem web maupun mobile serta aktif di organisasi dan kepanitiaan kampus.",
+  "pendidikan": "Sarjana Ilmu Komputer (S.Kom.), Sistem Informasi, Universitas Pembangunan Nasional \"Veteran\" Yogyakarta, Agustus 2024 – Juli 2028, IPK 3,76 / 4,00.",
+  "keahlian": {
+    "Desain": ["UI/UX Design", "Wireframing", "Prototyping", "User Research", "Figma", "Canva"],
+    "Mobile & Web": ["HTML", "CSS", "JavaScript", "PHP", "Databases (SQL)", "Dart", "Flutter"],
+    "Tools": ["Git & GitHub", "Microsoft Project", "Microsoft Office", "Microsoft Excel", "GIS (Sistem Informasi Geografis)", "UML", "Camunda Modeler", "Draw.io"],
+    "Lainnya": ["Prompt Engineering", "Team Leadership", "Facilitation & Public Speaking"],
+    "Bahasa": ["Bahasa Indonesia", "Bahasa Inggris"]
+  },
+  "organisasi": [
+    "Maret 2025 – Maret 2026: Staf Departemen Ekonomi Kreatif, HIMASISFO UPN \"Veteran\" Yogyakarta (program kewirausahaan, produk kreatif, serta penanggung jawab pengadaan korsa dan pakaian dinas)",
+    "Maret 2025 – Maret 2026: Staf Flooring Area, Dies Natalis HIMASISFO 2025 (mengatur alur, kerapian area acara, dan ketertiban peserta)",
+    "Juli 2026 – September 2026: Sekretaris Bendahara, POSITIF CUP 2026 (pencatatan pemasukan & pengeluaran, laporan keuangan, administrasi, dan pengarsipan dokumen)"
+  ],
+  "proyek": [
+    { "judul": "WanderGeo", "kategori": "Mobile", "tahun": 2026, "deskripsi": "Aplikasi geografi bergamifikasi untuk menjelajahi ASEAN dan UK: peta, misi trivia, stempel paspor digital, Pemandu AI, dan terjemah kamera. Dibangun dengan Flutter, Dart, Supabase, Gemini, dan ML Kit sebagai proyek akhir Pemrograman Aplikasi Mobile.", "github": "https://github.com/marz696/wandergeo-v2" },
+    { "judul": "PilahYuk", "kategori": "UI/UX", "tahun": 2026, "deskripsi": "Desain UI/UX aplikasi mobile pemilahan sampah untuk mahasiswa dan penghuni kos sebagai proyek akhir Desain Pengalaman Pengguna (tim 4 orang). Dirancang dengan kerangka 5 Planes of UX (riset, persona, HMW, AARRR, arsitektur informasi, wireframe, hingga UI Kit berbasis design token WCAG 2.2 dan prototype interaktif >100 layar di Figma).", "prototype": "https://www.figma.com/proto/ymEHAiawBUzLAxXsqdN350/PilahYuk---UI-Kit---Prototype?node-id=44-264&t=sCcjXsqN2HRSQiqd-1&scaling=scale-down&content-scaling=fixed&page-id=2%3A97&starting-point-node-id=29%3A59&show-proto-sidebar=1" },
+    { "judul": "TursMovie – Mini Cinema Ticketing Management System", "kategori": "Web & UI/UX", "tahun": "Proyek Akademis", "deskripsi": "Proyek Rancang Bangun Perangkat Lunak untuk mendigitalkan reservasi tiket bioskop mini otomatis dan penjadwalan tayang real-time. Mencakup UX dari wireframe hingga prototipe Figma serta pengembangan web menggunakan PHP, HTML, CSS, JavaScript, dan SQL." },
+    { "judul": "Sistem Informasi Bencana Tsunami", "kategori": "Web", "tahun": "Proyek Akademis", "deskripsi": "Proyek Sistem Informasi Manajemen Bencana Tsunami: merancang kebutuhan sistem, alur proses, basis data, dan membangun antarmuka web agar informasi kebencanaan mudah diakses." }
+  ],
+  "sertifikat": [
+    { "judul": "Sertifikasi Mandiri Gemini Academy Untuk Mahasiswa", "penerbit": "Google for Education & Paideia Educational Solutions", "tahun": 2026 },
+    { "judul": "UI/UX Design Introduction", "penerbit": "MySkill", "tahun": 2026 }
+  ],
+  "kontak": {
+    "email": "damarnugroho6890@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/damar-nugroho-a17951335",
+    "github": "https://github.com/marz696",
+    "domisili": "Bantul, Yogyakarta",
+    "form": "Bisa juga lewat formulir di bagian Contact pada website ini."
+  }
+}

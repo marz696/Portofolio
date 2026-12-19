@@ -1,0 +1,89 @@
+/* ---------- MOBILE / HP ----------
+   Dimuat paling akhir supaya menimpa aturan lain. Desktop (>899px) tidak terpengaruh. */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* cegah anak grid melebar melewati layar */
+.hero > *, .about > *, .contact > *, .pj > * { min-width: 0; }
+
+@media (max-width: 899px) {
+  /* kunci lebar halaman: Safari/iOS & browser in-app tidak boleh melebarkan viewport karena elemen dekoratif */
+  html, body { max-width: 100%; overflow-x: clip; }
+  #splash, .ambient { contain: paint; max-width: 100vw; }
+  .visual { contain: layout; }
+  .halo { inset: -4%; }
+  #home, #about, #project, #certification, #contact { overflow-x: clip; }
+  .cert-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 1.6rem; }
+  .cert-h { max-width: none; }
+  .ct-filter { width: 100%; }
+  .about-aside { margin-inline: auto; }
+}
+
+@media (max-width: 760px) {
+  /* titik navigasi kanan menimpa konten; di HP sudah ada menu burger */
+  .pager { display: none; }
+
+  .sec { padding: 84px 18px 56px; }
+
+  /* HOME */
+  #home { padding-top: calc(84px + env(safe-area-inset-top, 0px)); padding-bottom: 40px; }
+  .hero { gap: 36px; }
+  .visual { width: min(300px, 74vw); }
+  .chip { font-size: 0.78rem; padding: 0.42em 0.85em; }
+  .c1 { left: -2%; top: 6%; }
+  .c2 { right: -2%; bottom: 22%; }
+  .c3 { left: 2%; bottom: 3%; }
+  .desc { font-size: 0.98rem; }
+  .cta { gap: 10px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* ABOUT */
+  .about { gap: 28px; }
+  .about-aside { max-width: 260px; }
+  .stats { gap: 18px 24px; margin: 1.6rem 0 2.2rem; }
+  .stat { flex: 1 1 90px; }
+
+  /* PROJECT */
+  .mdl { padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .mbox { border-radius: 22px; }
+  .mlinks .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* CERTIFICATION */
+  .ct-grid { gap: 14px; }
+  .lb { padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+  /* CONTACT */
+  #contact { min-height: auto; }
+  .contact { gap: 28px; }
+  .k-h { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .cf { padding: 18px; border-radius: 22px; }
+  .fl input, .fl textarea { font-size: 16px; } /* cegah auto-zoom iOS */
+  .cf-act .btn { width: 100%; justify-content: center; }
+  .k-foot { flex-direction: column; gap: 6px; margin-top: 2rem; }
+
+  /* ASISTEN AI */
+  .as { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .as-fab { width: 52px; height: 52px; }
+  .as-panel { height: min(520px, calc(100svh - 150px)); }
+
+  /* ringankan animasi latar di HP */
+  .ambient i, .dust i { animation: none; }
+  .cb i { animation: none; filter: blur(36px); }
+}
+
+@media (max-width: 480px) {
+  .name { font-size: clamp(2.3rem, 13vw, 3rem); }
+  .seorang { margin-top: 0.8rem; }
+  .eyebrow { font-size: 0.98rem; }
+  .btn { padding: 0.8em 1.3em; font-size: 0.92rem; }
+  .pj-h, .cert-h, .about h2 { font-size: clamp(1.8rem, 8.5vw, 2.3rem); }
+  .ct-grid { grid-template-columns: 1fr; }
+  .mbody { padding: 18px; }
+}
+
+/* perangkat sentuh: hilangkan efek hover yang menempel setelah tap */
+@media (hover: none) {
+  .social a:hover, .as-fab:hover { translate: none; transform: none; }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost:hover { background: transparent; border-color: var(--line); }
+}

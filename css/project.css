@@ -1,0 +1,87 @@
+/* ---------- PROJECT: carousel 3D melingkar dengan mockup besar ---------- */
+#project { min-height: 100vh; min-height: 100svh; overflow-x: clip; }
+button.btn { font-family: inherit; color: inherit; cursor: pointer; }
+.tag { display: inline-block; padding: 0.35em 0.9em; border-radius: 999px; border: 1px solid var(--line); background: rgba(10, 10, 10, 0.04); color: #3d3d3d; font-size: 0.85rem; }
+.pc-wrap { max-width: 1200px; margin: 0 auto; }
+.pl-head { margin-bottom: clamp(8px, 2vw, 24px); text-align: center; }
+.pl-eyebrow { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 1rem; color: var(--accent); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+.pl-eyebrow::before, .pl-eyebrow::after { content: ""; width: 30px; height: 2px; background: linear-gradient(90deg, #e10600, #8a0000); }
+.pj-h { margin: 0 auto; font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; max-width: 18ch; }
+
+/* panggung 3D */
+.pc-stage { --cw: 520px; position: relative; height: calc(var(--cw) * 0.6 + 90px); margin-top: clamp(8px, 2vw, 28px); perspective: 1700px; perspective-origin: 50% 40%;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.pc-stage.grab { cursor: grabbing; }
+.pc-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+.pc-stage::before { content: ""; position: absolute; left: 50%; bottom: 6%; width: min(80%, 900px); height: 18%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(closest-side, rgba(225, 6, 0, 0.16), rgba(138, 0, 0, 0.05) 60%, transparent); }
+.pc-track { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s var(--ease); }
+.pc-card { position: absolute; left: 50%; top: 42%; width: var(--cw); margin-left: calc(var(--cw) / -2); margin-top: calc(var(--cw) * -0.3); will-change: transform, opacity;
+  cursor: inherit; transition: box-shadow 0.4s; }
+.pc-card .mk { box-shadow: 0 30px 70px -26px rgba(0, 0, 0, 0.55); pointer-events: none; }
+.pc-card.on .mk { box-shadow: 0 40px 90px -24px rgba(138, 0, 0, 0.5), 0 0 0 1px rgba(225, 6, 0, 0.35); }
+.pc-card::after { content: "Lihat detail"; position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 8px); padding: 0.5em 1.1em; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.4s var(--ease); }
+@media (hover: hover) { .pc-card.on:hover::after { opacity: 1; transform: translate(-50%, 0); } }
+
+/* info proyek aktif */
+.pc-info { max-width: 640px; margin: clamp(10px, 2vw, 26px) auto 0; text-align: center; }
+.pc-info.sw > * { animation: pcIn 0.6s var(--ease) both; }
+.pc-info.sw > *:nth-child(2) { animation-delay: 0.05s; }
+.pc-info.sw > *:nth-child(3) { animation-delay: 0.1s; }
+.pc-info.sw > *:nth-child(4) { animation-delay: 0.15s; }
+@keyframes pcIn { from { opacity: 0; transform: translateY(14px); } }
+.pc-count { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 300; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pc-count small { margin-left: 0.3em; font-size: 0.34em; letter-spacing: 0; color: var(--muted); }
+.pc-info h3 { margin: 0.9rem 0 0.6rem; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -0.02em; }
+.pj-meta { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 0.9rem; color: var(--muted); font-size: 0.9rem; }
+.pc-info p { max-width: 46ch; margin: 0 auto; color: #3d3d3d; line-height: 1.7; }
+.pc-cta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 1.6rem; }
+.rb { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); color: var(--text); cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+.rb:hover { border-color: rgba(225, 6, 0, 0.5); background: rgba(225, 6, 0, 0.08); }
+.hint { margin-top: 1rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 760px) { .pc-stage { perspective: 1100px; } .pc-card::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pc-track, .pc-card { transition-duration: 0.01s !important; } .pc-info.sw > * { animation: none; } }
+/* mockup placeholder (bingkai browser) */
+.mk { width: 100%; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(10, 10, 10, 0.12); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45); }
+.mk-bar { display: flex; gap: 5px; padding: 9px 11px; background: #f0f0f0; }
+.mk-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(10, 10, 10, 0.22); }
+.mk-scr { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, var(--a), var(--b)); }
+.mk-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mk.has-img .mk-scr b { display: none; }
+.mk-scr b { position: absolute; left: 7%; bottom: 8%; right: 7%; color: #fff; font-size: 0.95rem; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25); }
+.mk-a, .mk-b, .mk-c { position: absolute; border-radius: 99px; background: rgba(255, 255, 255, 0.34); }
+.mk-a { left: 7%; top: 12%; width: 38%; height: 9%; }
+.mk-b { left: 7%; top: 26%; width: 56%; height: 6%; background: rgba(255, 255, 255, 0.2); }
+.mk-c { right: 7%; top: 12%; width: 18%; height: 9%; border-radius: 8px; background: rgba(255, 255, 255, 0.5); }
+
+/* modal case study */
+  .mdl { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, 0.94);opacity: 0; transition: opacity 0.4s ease; }
+  .mdl[hidden] { display: none; }
+  .mdl.show { opacity: 1; }
+  .mbox { position: relative; width: min(760px, 100%); max-height: 100%; overflow: auto; border-radius: 28px; border: 1px solid rgba(10, 10, 10, 0.12); background: var(--surface); box-shadow: 0 40px 100px -20px #000, 0 0 80px rgba(225, 6, 0, 0.2); transform: scale(0.55); opacity: 0; transition: transform 0.6s var(--ease), opacity 0.4s ease; }
+  .mdl.show .mbox { transform: none; opacity: 1; }
+  .mcv { height: auto; }
+  .mbody { padding: clamp(20px, 4vw, 36px); }
+  .mbody h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; }
+  .mbody .sub { margin: 0.3rem 0 1.2rem; color: var(--muted); }
+  .mbody p { color: #3d3d3d; line-height: 1.75; max-width: 60ch; }
+  .mrow { margin-top: 1.4rem; }
+  .mrow .label { margin-bottom: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mlinks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.8rem; }
+  .mlinks[hidden], .mlinks a[hidden] { display: none; }
+  .mclose { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(10, 10, 10, 0.2); background: rgba(255, 255, 255, 0.55); color: var(--text); cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .mdl, .mbox, .pn { transition-duration: 0.01s !important; } .pj-info.sw { animation: none; } }
+/* modal: isi muncul bertahap */
+.mcv { display: grid; place-items: center; padding: 18px; }
+.mcv .mk { width: min(100%, 440px); }
+.mdl.show .mbody > * { animation: mUp 0.7s var(--ease) both; }
+.mdl.show .mbody > *:nth-child(1) { animation-delay: 0.18s; }
+.mdl.show .mbody > *:nth-child(2) { animation-delay: 0.24s; }
+.mdl.show .mbody > *:nth-child(3) { animation-delay: 0.30s; }
+.mdl.show .mbody > *:nth-child(4) { animation-delay: 0.36s; }
+.mdl.show .mbody > *:nth-child(5) { animation-delay: 0.42s; }
+.mdl.show .mbody > *:nth-child(6) { animation-delay: 0.48s; }
+@keyframes mUp { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .pl-item, .pl-pv, .pl-t, .pl-ar { transition-duration: 0.01s !important; transition-delay: 0s !important; } .mdl.show .mbody > * { animation: none; } }

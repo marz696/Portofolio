@@ -1,0 +1,41 @@
+/* ===== Asisten AI (widget chat) ===== */
+.as { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 40; font-family: inherit; }
+body:not(.ready) .as { display: none; }
+.as-fab { position: relative; width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff; background: var(--text); box-shadow: 0 14px 34px -10px rgba(0,0,0,.45); transition: transform .35s var(--ease), background .3s; }
+.as-fab:hover { transform: translateY(-3px) scale(1.04); background: var(--accent); }
+.as-fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.as-fab::after { content: ""; position: absolute; top: 4px; right: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; }
+.as.open .as-fab::after { display: none; }
+.as-panel { position: absolute; right: 0; bottom: 74px; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,.94);box-shadow: 0 30px 80px -24px rgba(0,0,0,.35); transform-origin: bottom right; opacity: 0; transform: translateY(14px) scale(.96); visibility: hidden; transition: opacity .3s, transform .45s var(--ease), visibility 0s .45s; }
+.as.open .as-panel { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.as-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.as-av { width: 38px; height: 38px; border-radius: 50%; background: var(--text); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .95rem; flex: none; }
+.as-av b { color: var(--accent); }
+.as-t { flex: 1; min-width: 0; line-height: 1.25; }
+.as-t strong { display: block; font-size: .95rem; }
+.as-t small { color: var(--muted); font-size: .78rem; }
+.as-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.as-x:hover { border-color: var(--accent); color: var(--accent); }
+.as-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.as-m { max-width: 86%; padding: .65em .95em; border-radius: 18px; font-size: .92rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; animation: as-in .35s var(--ease) both; }
+.as-m.bot { align-self: flex-start; background: var(--surface); border-bottom-left-radius: 6px; }
+.as-m.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+.as-m.dots { display: flex; gap: 5px; padding: .85em 1em; }
+.as-m.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: as-b 1s ease-in-out infinite; }
+.as-m.dots i:nth-child(2) { animation-delay: .15s; } .as-m.dots i:nth-child(3) { animation-delay: .3s; }
+.as-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.as-chips button { font: inherit; font-size: .82rem; padding: .45em .9em; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; transition: border-color .25s, color .25s; }
+.as-chips button:hover { border-color: var(--accent); color: var(--accent); }
+.as-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.as-form input { flex: 1; min-width: 0; font: inherit; font-size: .92rem; padding: .7em 1em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.as-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(225,6,0,.12); }
+.as-form button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .25s; }
+.as-form button:hover { background: var(--red-dark); }
+.as-form button:disabled { opacity: .5; cursor: default; }
+.as-form svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.as-note { padding: 0 16px 10px; text-align: center; color: var(--muted); font-size: .72rem; }
+@keyframes as-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes as-b { 50% { transform: translateY(-4px); opacity: .5; } }
+@media (max-width: 520px) { .as-panel { position: fixed; inset: auto 12px calc(86px + env(safe-area-inset-bottom)) 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .as-panel, .as-fab, .as-m { transition: none; animation: none; } .as-m.dots i { animation: none; } }
+.as-chips[hidden] { display: none; }

@@ -1,0 +1,9 @@
+# Folder cadangan lokal (jangan di-upload ke GitHub)
+_backup/
+
+# File sistem & environment
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
