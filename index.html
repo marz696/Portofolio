@@ -1391,7 +1391,7 @@
           var a = menu.querySelector("a.on");
           if (!a || getComputedStyle(pill).display === "none") return;
           pill.style.width = a.offsetWidth + "px";
-          pill.style.transform = "translateX(" + (a.offsetLeft - 5) + "px)";
+          pill.style.transform = "translateX(" + a.offsetLeft + "px)";
         }
         function setActive(id) {
           $$(".menu a,.pager a").forEach(function (a) {
