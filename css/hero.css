@@ -1,0 +1,298 @@
+/* ---------- HOME HERO: Karakter 3D Besar di Tengah (Transparan) + Kiri-Atas & Kanan-Bawah ---------- */
+#home {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(82px + env(safe-area-inset-top, 0px)) clamp(22px, 4vw, 52px) clamp(24px, 3.6vh, 42px);
+  /* transparan agar menyatu 100% dengan latar .ambient seperti halaman lain */
+  background: transparent;
+}
+
+.hero-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  align-items: center;
+}
+
+/* panggung karakter 3D besar tepat di tengah layar */
+.hero-stage {
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: clamp(500px, min(86vh, 54vw), 760px);
+  aspect-ratio: 1 / 1;
+  perspective: 840px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition:
+    opacity 0.9s ease 0.2s,
+    transform 1.15s var(--ease) 0.2s;
+}
+.go .hero-stage {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* gerak napas halus agar terasa hidup seperti model 3D */
+.hero-breath {
+  width: 100%;
+  height: 100%;
+  animation: heroBreath 4.6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+#home.offscreen .hero-breath {
+  animation-play-state: paused;
+}
+@keyframes heroBreath {
+  from { transform: translateY(0px) scale(1); }
+  to { transform: translateY(-6px) scale(1.012); }
+}
+
+.gaze {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* bagian bawah sweater memudar lembut menyatu ke latar halaman */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+/* 25 frame transparan (5x5) + blink: swap instan dalam 1 paint frame -> 0% kedap-kedip & 0% bayangan ganda */
+.gaze img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  visibility: hidden;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.gaze img.on {
+  visibility: visible;
+}
+
+/* kiri atas: nama besar & peran berganti (diagonal editorial) */
+.hero-left {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(18px, 4.5vh, 52px);
+  max-width: min(390px, 32vw);
+}
+.hero-left .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.hero-left .eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.hero-left .name {
+  font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.hero-left .name em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-role-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4em;
+}
+.hero-role-row .seorang {
+  margin: 0;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+}
+.hero-role-row .role {
+  font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+}
+
+/* kanan bawah pojok: deskripsi, sosmed, tombol CTA */
+.hero-right {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 2;
+  max-width: min(355px, 30vw);
+  padding-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero-right .desc {
+  max-width: 36ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.hero-right .social {
+  margin: 1rem 0 1.15rem;
+}
+.hero-right .cta {
+  margin-top: 0;
+  gap: 9px;
+}
+.hero-right .btn {
+  padding: 0.74em 1.28em;
+  font-size: 0.88rem;
+}
+
+/* tablet & HP: karakter di atas, teks & tombol tertata pas di layar */
+@media (max-width: 899px) {
+  #home {
+    justify-content: center;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+    padding-bottom: 44px;
+  }
+  .hero-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .hero-stage {
+    order: -1;
+    width: min(320px, 76vw);
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+  .hero-left,
+  .hero-right {
+    max-width: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-self: auto;
+    justify-self: auto;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-left .eyebrow {
+    margin-bottom: 0.45rem;
+  }
+  .hero-left .eyebrow::before {
+    display: none;
+  }
+  .hero-left .name {
+    font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+  }
+  .hero-role-row {
+    margin-top: 0.65rem;
+    justify-content: center;
+  }
+  .hero-right .desc {
+    max-width: 42ch;
+  }
+  .hero-right .social {
+    justify-content: center;
+    margin: 0.85rem 0 1rem;
+  }
+  .hero-right .cta {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .hero-breath {
+    animation: none;
+  }
+}
+
+/* ---------- KURSOR MULTIPLAYER FIGMA (khusus area kosong #home di desktop) ---------- */
+/* selalu fixed & tersembunyi secara default agar tidak jatuh ke flow saat beralih ke mode mobile */
+.fcur {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+.fcur-in {
+  position: relative;
+  transform: scale(0.82);
+  transform-origin: 0 0;
+  transition: transform 0.22s var(--ease);
+}
+.fcur-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 3px 8px rgba(10, 10, 10, 0.2));
+}
+.fcur-tag {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  padding: 3px 9px;
+  border-radius: 4px 999px 999px 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -4px rgba(225, 6, 0, 0.45);
+}
+@media (hover: hover) and (pointer: fine) {
+  #home.fcur-on {
+    cursor: none;
+  }
+  .fcur {
+    display: block;
+  }
+  .fcur.vis {
+    opacity: 1;
+  }
+  .fcur.vis .fcur-in {
+    transform: scale(1);
+  }
+  .fcur.down .fcur-in {
+    transform: scale(0.88);
+  }
+}
+

@@ -841,8 +841,8 @@
   <link rel="stylesheet" href="css/project.css" />
 <link rel="stylesheet" href="css/certification.css" />
 <link rel="stylesheet" href="css/contact.css" />
-<link rel="stylesheet" href="css/assistant.css" />
     <link rel="stylesheet" href="css/splash.css" />
+    <link rel="stylesheet" href="css/hero.css" />
     <link rel="stylesheet" href="css/mobile.css" />
 </head>
   <body>
@@ -877,18 +877,38 @@
     <main id="site">
       <!-- ============ HOME ============ -->
       <section class="sec" id="home">
-        <div class="hero">
-          <div class="copy">
+        <div class="hero-wrap">
+          <div class="hero-left">
             <p class="eyebrow m" style="--d: 0"><span>Halo, saya</span></p>
             <h2 class="name">
               <span class="m" style="--d: 1"><span>Damar</span></span
-              ><span class="m" style="--d: 2"><span>Nugroho</span></span>
+              ><span class="m" style="--d: 2"><span>Nugroho<em>.</em></span></span>
             </h2>
-            <p class="seorang m" style="--d: 3"><span>Seorang</span></p>
-            <p class="role m" style="--d: 4">
-              <span><b id="role">UI/UX Designer</b><i class="caret"></i></span>
+            <div class="hero-role-row">
+              <p class="seorang m" style="--d: 3"><span>Seorang</span></p>
+              <p class="role m" style="--d: 4">
+                <span><b id="role">UI/UX Designer</b><i class="caret"></i></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="hero-stage">
+            <div class="hero-tilt" id="hero-tilt">
+              <div class="hero-breath">
+                <div class="gaze" id="hero-gaze">
+                  <img class="on" data-k="2_2" src="assets/img/hero/g5_2_2.webp" alt="Karakter 3D Damar Nugroho" width="720" height="720" decoding="async" fetchpriority="high" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <p class="desc f" style="--d: 5">
+              Mahasiswa S1 Sistem Informasi UPN “Veteran” Yogyakarta yang
+              merancang antarmuka di Figma, membangun aplikasi web &amp; mobile,
+              serta menganalisis sistem dan data.
             </p>
-            <ul class="social f" style="--d: 5">
+            <ul class="social f" style="--d: 6">
               <li>
                 <a href="https://github.com/marz696" target="_blank" rel="noopener" aria-label="GitHub"
                   ><svg class="i" viewBox="0 0 24 24">
@@ -923,11 +943,6 @@
                 ></a>
               </li>
             </ul>
-            <p class="desc f" style="--d: 6">
-              Mahasiswa S1 Sistem Informasi UPN “Veteran” Yogyakarta yang
-              merancang antarmuka di Figma, membangun aplikasi web &amp; mobile,
-              serta menganalisis sistem dan data.
-            </p>
             <div class="cta f" style="--d: 7">
               <a class="btn primary mag" href="#project"
                 >Lihat proyek
@@ -937,15 +952,6 @@
               <a class="btn ghost mag" href="#contact">Kontak saya</a>
               <a class="btn ghost mag" href="assets/CV_DamarNugroho.pdf" download="CV-Damar-Nugroho.pdf" data-cv="home"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></svg>Unduh CV</a>
             </div>
-          </div>
-          <div class="visual" id="visual">
-            <div class="halo"></div>
-            <div class="card" id="card">
-              <img src="assets/img/foto_home.webp" alt="Foto Damar Nugroho" width="800" height="1192" decoding="async" fetchpriority="high" />
-            </div>
-            <span class="chip c1">Figma</span
-            ><span class="chip c2">Flutter</span
-            ><span class="chip c3">UI/UX</span>
           </div>
         </div>
       </section>
@@ -1365,8 +1371,6 @@
           menu = $("#menu"),
           pill = $("#pill"),
           burger = $("#burger"),
-          card = $("#card"),
-          visual = $("#visual"),
           home = $("#home");
         var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         var SPLASH_ONCE = false; // jadikan true di versi final: splash hanya tampil sekali per sesi
@@ -1615,17 +1619,11 @@
           })();
         }
 
-        /* ---------- pointer: cahaya, tilt, parallax, magnetic ---------- */
+        /* ---------- pointer: cahaya & magnetic ---------- */
         window.addEventListener("pointermove", function (e) {
           if (reduce || e.pointerType === "touch") return;
-          var nx = e.clientX / innerWidth - 0.5,
-            ny = e.clientY / innerHeight - 0.5;
           root.style.setProperty("--mx", e.clientX + "px");
           root.style.setProperty("--my", e.clientY + "px");
-          card.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
-          card.style.setProperty("--rx", (-ny * 12).toFixed(2) + "deg");
-          visual.style.setProperty("--tx", (nx * 20).toFixed(1));
-          visual.style.setProperty("--ty", (ny * 20).toFixed(1));
         });
         $$(".mag").forEach(function (b) {
           b.addEventListener("pointermove", function (e) {
@@ -1643,9 +1641,9 @@
         });
       })();
     </script>
+  <script src="js/hero.js"></script>
   <script src="js/project.js"></script>
 <script src="js/certification.js"></script>
 <script src="js/contact.js"></script>
-<script src="js/assistant.js"></script>
 </body>
 </html>
